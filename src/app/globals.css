@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pokedex-red: #dd2d4a;
+  --pokedex-dark-red: #880d1e;
+  --screen-green: #9bcc50;
+  --screen-dark-green: #375211;
+  --lcd-text: #0f380f;
+  --button-blue: #3b82f6;
+  --button-yellow: #fbbf24;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pokedex-red: var(--pokedex-red);
+  --color-pokedex-dark-red: var(--pokedex-dark-red);
+  --color-screen-green: var(--screen-green);
+  --color-screen-dark-green: var(--screen-dark-green);
+  --color-lcd-text: var(--lcd-text);
+  --font-pixel:
+    "Press Start 2P", system-ui, sans-serif; /* Fallback until Google Font is loaded */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("https://fonts.gstatic.com/s/pressstart2p/v14/e3t4euO8wl-ovCPxGtFr11LkVX0.woff2")
+    format("woff2");
+  font-display: swap;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #2a2a2a;
+  background-image: radial-gradient(#333 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #333;
+  font-family: "Courier New", Courier, monospace; /* Retro terminal feel */
+}
+
+/* Custom Pokedex Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #880d1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dd2d4a;
+  border: 2px solid #880d1e;
+  border-radius: 6px;
+}
+
+/* Scanline effect for screen */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.1)
+  );
+  background-size: 100% 4px;
+}
+
+/* LED blink animation */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px #3b82f6;
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 2px #3b82f6;
+  }
+}
+
+.blink-blue {
+  animation: blink 2s infinite;
 }

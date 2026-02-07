@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎮 Search Pokemon FM Tech
 
-## Getting Started
+โปรเจค Pokemon Search Application สร้างด้วย Next.js 16, React 19 และ GraphQL
 
-First, run the development server:
+## 🛠️ Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| หมวด      | เทคโนโลยี                    |
+| --------- | ---------------------------- |
+| Framework | Next.js 16.1.6 (App Router)  |
+| Language  | TypeScript                   |
+| UI        | React 19.2.3                 |
+| GraphQL   | Apollo Client 4.x            |
+| Styling   | Tailwind CSS 4               |
+| Testing   | Jest + React Testing Library |
+
+## 📁 โครงสร้างโปรเจค
+
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout + ApolloProvider
+│   ├── page.tsx             # หน้าหลัก (Search)
+│   ├── not-found.tsx        # 404 page
+│   └── pokemon/[name]/
+│       └── page.tsx         # หน้าแสดงผล Pokemon
+├── components/
+│   ├── SearchInput.tsx      # ค้นหา + Recent searches
+│   ├── PokemonResult.tsx    # แสดงข้อมูล Pokemon
+│   ├── PokemonAttacks.tsx   # Fast & Special Attacks
+│   ├── PokemonEvolutions.tsx # Evolution chain (clickable)
+│   ├── NotFound.tsx         # Not found state
+│   └── Loading.tsx          # Loading skeletons
+└── lib/
+    ├── apollo-client.ts     # Apollo Client setup
+    ├── apollo-provider.tsx  # React Provider
+    ├── queries.ts           # GraphQL queries
+    └── types.ts             # TypeScript interfaces
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 การรันโปรเจค
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# ติดตั้ง dependencies
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# รัน development server
+npm run dev
 
-## Learn More
+# รัน tests
+npm test
 
-To learn more about Next.js, take a look at the following resources:
+# Build production
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **🔍 Search** - ค้นหา Pokemon ตามชื่อ
+- **📍 URL Routing** - Path params (`/pokemon/[name]`)
+- **💾 Recent Searches** - บันทึกใน localStorage
+- **🔄 Evolutions** - คลิกเพื่อดู Pokemon อื่น
+- **⚔️ Attacks** - แสดง Fast & Special attacks
+- **📊 Stats** - แสดง HP, CP, Weaknesses, Resistances
 
-## Deploy on Vercel
+## 🧪 Testing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# รัน Jest tests
+npm test
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Tests ที่ผ่าน:
+# ✓ Bulbasaur → Grass type
+# ✓ Charmander → Fire type
+# ✓ Squirtle → Water type
+```
+
+## 📦 Deployment
+
+1. Push to GitHub repository
+2. Connect to Vercel
+3. Deploy automatically
+4. Test in Incognito mode
+
+## 📚 Data Source
+
+[Pokemon GraphQL API](https://graphql-pokemon2.vercel.app)
+
+---
+
+Built with ❤️ for FM Tech Test
